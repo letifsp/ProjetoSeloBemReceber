@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio | Selo Bem Receber – Letícia Trindade e Taína Carvalho</title>
+  <style>
+    :root{
+      --azul-escuro:#0D47A1;
+      --azul:#1976D2;
+      --azul-claro:#E3F2FD;
+      --amarelo:#FFD54F;
+      --amarelo-escuro:#F9A825;
+      --branco:#FFFFFF;
+      --cinza:#5f6a73;
+      --ok:#2e7d32;
+      --erro:#c62828;
+      --shadow:0 10px 30px rgba(13,71,161,.15);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+      color:#0f172a; background:linear-gradient(180deg, var(--azul-claro), #fff 40%);
+    }
+    a{color:var(--azul); text-decoration:none}
+    header{
+      background:radial-gradient(circle at 80% -20%, var(--amarelo) 0%, transparent 35%), linear-gradient(90deg, var(--azul-escuro), var(--azul));
+      color:var(--branco); padding:56px 24px 80px; position:relative; overflow:hidden;
+    }
+    header::after{content:""; position:absolute; right:-60px; bottom:-60px; width:260px; height:260px; background:var(--amarelo); border-radius:50%; filter:blur(20px); opacity:.25}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:center;}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35);
+      padding:8px 14px; border-radius:999px; backdrop-filter:blur(6px);
+    }
+    .btn{display:inline-block; background:var(--amarelo); color:#1a1a1a; padding:14px 20px; border-radius:14px; font-weight:700; box-shadow:var(--shadow)}
+    .btn:hover{filter:brightness(.97)}
+    .card{background:var(--branco); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+    .grid{display:grid; gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:960px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:700px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+    h1{margin:.2rem 0 1rem; font-size:clamp(30px, 4vw, 44px)}
+    h2{margin:14px 0 10px; font-size:clamp(22px, 3vw, 28px); color:var(--azul-escuro)}
+    h3{margin:10px 0 8px; color:#0b396a}
+    p{line-height:1.6}
+    .criteria .item{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dashed #e6eef7}
+    .criteria label{flex:1}
+    .score{font-size:18px; font-weight:800}
+    .status{padding:8px 12px; border-radius:999px; font-weight:700}
+    .status.ok{background:#E8F5E9; color:var(--ok); border:1px solid #C8E6C9}
+    .status.bad{background:#FFEBEE; color:var(--erro); border:1px solid #FFCDD2}
+    .gallery img{width:100%; border-radius:14px; box-shadow:var(--shadow); object-fit:cover; height:220px}
+    .skills .tag{display:inline-block; background:var(--azul-claro); color:var(--azul-escuro); padding:8px 12px; border-radius:999px; margin:6px 8px 0 0; font-weight:700}
+    .footer{padding:40px 20px; text-align:center; color:#3d4c5a}
+    .seal{display:inline-flex; flex-direction:column; align-items:center; gap:8px}
+    .seal svg{width:160px; height:160px; filter:drop-shadow(0 12px 24px rgba(0,0,0,.25))}
+    #certificado{
+      background:#fff; border-radius:18px; box-shadow:var(--shadow); padding:24px; margin-top:16px; display:none
+    }
+    #certificado header{background:transparent; padding:0; color:#0b396a}
+    #certificado .linha{height:6px; background:linear-gradient(90deg, var(--amarelo), var(--azul)); border-radius:99px}
+    .muted{color:#5c6b77}
+    .note{font-size:13px; color:#5c6b77}
+    .input{width:100%; padding:10px 12px; border:1px solid #d7e3f4; border-radius:12px}
+    .project-card img{width:100%; height:150px; object-fit:cover; border-radius:12px}
+    .project-card .meta{font-size:13px; color:#4a5966}
+    .mini{font-size:12px;color:#4a5966}
+    .divider{height:1px;background:#e7edf7;margin:12px 0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <div>
+        <div class="badge">🟨 Portfólio de <b>Letícia Trindade</b> e <b>Taína Carvalho</b></div>
+        <h1>Projeto: <span style="color:var(--amarelo)">Selo Bem Receber</span></h1>
+        <p style="max-width:640px">Página em HTML, CSS e JavaScript com paleta azul, amarelo e branco. Inclui apresentação do programa, portfólio, galeria e um fluxo funcional de <b>pré-avaliação</b> para empresas simularem a elegibilidade ao selo (diagnóstico + pontuação).</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px">
+          <a href="#portfolio" class="btn">Ver Portfólio</a>
+          <a href="#" class="btn" style="background:var(--azul-claro); color:var(--azul-escuro); border:1px solid rgba(0,0,0,.05)" onclick="openRequisitosPage()">Receber o Selo</a>
+        </div>
+      </div>
+      <div class="seal">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Selo Bem Receber (ilustrativo)">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#FFE082"/>
+              <stop offset="1" stop-color="#FBC02D"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="#1976D2"/>
+          <path d="M100 30l18 36 40 6-29 28 7 40-36-19-36 19 7-40-29-28 40-6z" fill="url(#g)" stroke="#F9A825" stroke-width="3"/>
+          <text x="100" y="150" text-anchor="middle" font-family="Inter, Arial" font-size="16" font-weight="800" fill="#fff">BEM RECEBER</text>
+        </svg>
+        <small class="mini">*Demonstração acadêmica (sem vínculo oficial)</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top:-56px">
+    <section class="grid cols-3">
+      <article class="card">
+        <h2>Sobre o Programa</h2>
+        <p>O <b>Selo Bem Receber</b> foi desenvolvido pelo Sebrae Araçatuba para <b>fomentar e apoiar a governança do turismo</b>, reconhecendo empresas do trade que oferecem <b>serviços de qualidade</b> e possuem <b>gestão competitiva</b>. O ciclo aborda diagnóstico, capacitações e conformidade.</p>
+      </article>
+      <article class="card">
+        <h2>Benefícios</h2>
+        <ul>
+          <li>Aumento da competitividade do trade</li>
+          <li>Geração de emprego e renda</li>
+          <li>Melhoria da experiência do turista</li>
+          <li>Visibilidade no mercado turístico</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Como Funciona</h2>
+        <ol>
+          <li><b>Inscrição + Diagnóstico</b> (T0)</li>
+          <li><b>Trilhas de Conhecimento</b> (finanças, marketing, gestão, atendimento)</li>
+          <li><b>Conformidade + Resultados</b> (TF)</li>
+        </ol>
+        <p class="note">Resultado esperado médio: <b>+8,5% no faturamento</b> nas empresas participantes.</p>
+      </article>
+    </section>
+
+    <section id="portfolio" class="card" style="margin-top:18px">
+      <h2>Portfólio</h2>
+      <p class="muted">Projetos de demonstração das autoras (substitua ou complemente com seus trabalhos reais).</p>
+      <div class="skills" style="margin:8px 0 12px">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Figma</span>
+      </div>
+      <div class="grid cols-3">
+        <div class="project-card card">
+          <img src="./assets/sebrae-abre-inscricoes-para-a-4-edicao-do-programa-selo-bem-receber.jpg" alt="Sebrae divulgação">
+          <h3>Landing Page – Turismo Responsável</h3>
+          <p>Landing institucional com foco em conversão e captação de empresas interessadas no selo.</p>
+          <p class="meta">Stack: HTML • CSS • JS</p>
+        </div>
+        <div class="project-card card">
+          <img src="./assets/20231019182053_selo-bem-receber.jpg" alt="Selo de qualidade no turismo">
+          <h3>Dashboard – Indicadores do Trade</h3>
+          <p>Dashboard com métricas de atendimento, presença digital e conformidade regulatória.</p>
+          <p class="meta">Stack: JS (DOM) • Charts (vanilla)</p>
+        </div>
+        <div class="project-card card">
+          <img src="./assets/2023_01_13_15_09_10_whatsapp-image-2023-01-13-at-09.42.43-768x508.jpeg" alt="Turismo Responsável – MTur">
+          <h3>Catálogo de Roteiros</h3>
+          <p>Listagem de roteiros com filtros por segmento (rural, náutico, compras, eventos etc.).</p>
+          <p class="meta">Stack: HTML • CSS • JS</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card gallery" style="margin-top:18px">
+      <h2>Galeria</h2>
+      <div class="grid cols-3">
+        <img src="./assets/SebraeSP_Sacolas-1_p17120_thumb_resized.webp" alt="Sebrae – sacolas">
+        <img src="./assets/ac93c3989999f7fdd92f8d3ceee3334e-15-09-2025-14-57-35.jpg" alt="Formação com certificados">
+        <img src="./assets/c018e62f-8a0a-4b17-9835-f1d98cbf4777.jpeg" alt="Vinícola • Penápolis">
+      </div>
+      <p class="note" style="margin-top:10px">Você pode substituir os arquivos em <code>./assets/</code> pelos seus próprios prints/fotos.</p>
+    </section>
+
+    <section id="selo" class="card" style="margin-top:18px">
+      <h2>Pré-avaliação – Receber o Selo</h2>
+      <p>Simulação acadêmica para diagnóstico. Preencha os campos e marque os critérios. Pontuação mínima sugerida para aprovação: <b>80 pontos</b>.</p>
+
+      <div class="grid cols-2">
+        <div>
+          <h3>Dados da Empresa</h3>
+          <label>Razão Social / Nome Fantasia
+            <input id="empresa" class="input" placeholder="Ex.: Pousada Lago Azul" />
+          </label>
+          <div class="grid cols-2" style="margin-top:10px">
+            <label>CNPJ <input id="cnpj" class="input" placeholder="00.000.000/0001-00" /></label>
+            <label>Município <input id="cidade" class="input" placeholder="Araçatuba" /></label>
+          </div>
+          <div class="grid cols-2" style="margin-top:10px">
+            <label>Segmento
+              <select id="segmento" class="input">
+                <option>Hospedagem</option>
+                <option>Alimentação</option>
+                <option>Agência/Operadora</option>
+                <option>Entretenimento/Experiência</option>
+                <option>Rural</option>
+                <option>Transporte Turístico</option>
+              </select>
+            </label>
+            <label>Presença Digital (site/redes)
+              <select id="digital" class="input">
+                <option>Nenhuma</option>
+                <option>Básica</option>
+                <option>Ativa</option>
+              </select>
+            </label>
+          </div>
+          <div class="divider"></div>
+          <h3>Documentação Obrigatória</h3>
+          <div class="criteria">
+            <div class="item"><input type="checkbox" id="doc-cnpj"/> <label for="doc-cnpj">CNPJ regular / Produtor com documentação equivalente</label></div>
+            <div class="item"><input type="checkbox" id="doc-alvara"/> <label for="doc-alvara">Alvará de funcionamento (e Bombeiros / Vigilância quando exigível)</label></div>
+            <div class="item"><input type="checkbox" id="doc-cadastur"/> <label for="doc-cadastur">CADASTUR ativo (se aplicável ao segmento)</label></div>
+            <div class="item"><input type="checkbox" id="doc-sanit"/> <label for="doc-sanit">Programa de dedetização/controle de pragas (quando pertinente)</label></div>
+          </div>
+          <p class="note">Itens baseados no regulamento divulgado pelo programa.</p>
+        </div>
+
+        <div>
+          <h3>Pontuação dos Fatores (0–10)</h3>
+          <p class="muted">Ajuste os controles; a soma vai até 100.</p>
+          <div class="criteria">
+            <div class="item"><label>Atendimento e cordialidade</label><input type="range" min="0" max="10" value="7" oninput="setVal(this)" data-id="p1"><span id="p1v">7</span></div>
+            <div class="item"><label>Limpeza e organização</label><input type="range" min="0" max="10" value="7" oninput="setVal(this)" data-id="p2"><span id="p2v">7</span></div>
+            <div class="item"><label>Estrutura física</label><input type="range" min="0" max="10" value="7" oninput="setVal(this)" data-id="p3"><span id="p3v">7</span></div>
+            <div class="item"><label>Diferenciais para o turismo</label><input type="range" min="0" max="10" value="6" oninput="setVal(this)" data-id="p4"><span id="p4v">6</span></div>
+            <div class="item"><label>Valorização da cultura regional</label><input type="range" min="0" max="10" value="6" oninput="setVal(this)" data-id="p5"><span id="p5v">6</span></div>
+            <div class="item"><label>Práticas ambientais</label><input type="range" min="0" max="10" value="6" oninput="setVal(this)" data-id="p6"><span id="p6v">6</span></div>
+            <div class="item"><label>Acessibilidade</label><input type="range" min="0" max="10" value="5" oninput="setVal(this)" data-id="p7"><span id="p7v">5</span></div>
+            <div class="item"><label>Frequência em capacitações</label><input type="range" min="0" max="10" value="5" oninput="setVal(this)" data-id="p8"><span id="p8v">5</span></div>
+            <div class="item"><label>Presença digital ativa</label><input type="range" min="0" max="10" value="6" oninput="setVal(this)" data-id="p9"><span id="p9v">6</span></div>
+            <div class="item"><label>Sinalização / orientação ao turista</label><input type="range" min="0" max="10" value="5" oninput="setVal(this)" data-id="p10"><span id="p10v">5</span></div>
+          </div>
+
+          <div class="divider"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <div class="score">Pontuação: <span id="score">0</span>/100</div>
+            <div id="status" class="status bad">Pendente</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap">
+            <button class="btn" onclick="calcular()">Calcular elegibilidade</button>
+            <button class="btn" style="background:var(--azul); color:#fff" onclick="gerarCertificado()">Gerar certificado (demo)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="certificado" class="card">
+        <header>
+          <h3 style="margin:0">Certificado de Elegibilidade – <span style="color:var(--azul)">Bem Receber (demo)</span></h3>
+          <div class="linha"></div>
+        </header>
+        <p>Certificamos que <b id="c-nome">NOME EMPRESA</b>, do município de <b id="c-cidade">CIDADE</b>, obteve pontuação de <b id="c-score">0</b>/100 na pré-avaliação e atende aos requisitos documentais informados.</p>
+        <p class="muted">Este certificado é apenas ilustrativo para fins acadêmicos. A outorga real do selo depende do processo oficial do programa.</p>
+        <div class="seal" style="margin-top:8px">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0" stop-color="#FFE082"/>
+                <stop offset="1" stop-color="#FBC02D"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="#1976D2"/>
+            <path d="M100 30l18 36 40 6-29 28 7 40-36-19-36 19 7-40-29-28 40-6z" fill="url(#g2)" stroke="#F9A825" stroke-width="3"/>
+            <text x="100" y="150" text-anchor="middle" font-family="Inter, Arial" font-size="16" font-weight="800" fill="#fff">BEM RECEBER</text>
+          </svg>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:12px">
+          <button class="btn" onclick="window.print()">Imprimir / Salvar PDF</button>
+          <button class="btn" style="background:var(--azul-claro); color:var(--azul-escuro)" onclick="document.getElementById('certificado').style.display='none'">Fechar</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="footer">
+      <p>Feito por <b>Letícia Trindade</b> e <b>Taína Carvalho</b> • IFSP Birigui • 2025</p>
+      <p class="mini">Cores e conteúdo inspirados no material de divulgação do programa. Página acadêmica sem vínculo oficial.</p>
+    </section>
+  </main>
+
+  <script>
+    function setVal(el){
+      const id = el.dataset.id + 'v';
+      document.getElementById(id).textContent = el.value;
+    }
+    function somarPontuacao(){
+      let total = 0;
+      for(let i=1;i<=10;i++){
+        const v = Number(document.querySelector(`[data-id="p${i}"]`).value);
+        total += v;
+      }
+      return total;
+    }
+    function docsOk(){
+      const cnpj = document.getElementById('doc-cnpj').checked;
+      const alvara = document.getElementById('doc-alvara').checked;
+      const cad = document.getElementById('doc-cadastur').checked;
+      const sanit = document.getElementById('doc-sanit').checked;
+      return {cnpj, alvara, cad, sanit};
+    }
+    function calcular(){
+      const score = somarPontuacao();
+      const st = document.getElementById('status');
+      document.getElementById('score').textContent = score;
+      const d = docsOk();
+      const obrigOk = d.cnpj && d.alvara;
+      const aprovado = (score >= 80) && obrigOk;
+      if(aprovado){
+        st.textContent = 'Aprovado (simulação)';
+        st.className = 'status ok';
+      } else {
+        st.textContent = 'Pendente';
+        st.className = 'status bad';
+      }
+      return {score, aprovado};
+    }
+    function gerarCertificado(){
+      const {score, aprovado} = calcular();
+      const nome = (document.getElementById('empresa').value || 'Empresa');
+      const cidade = (document.getElementById('cidade').value || 'Cidade');
+      document.getElementById('c-nome').textContent = nome;
+      document.getElementById('c-cidade').textContent = cidade;
+      document.getElementById('c-score').textContent = score;
+      const cert = document.getElementById('certificado');
+      cert.style.display = 'block';
+      if(!aprovado){
+        cert.querySelector('header h3').innerHTML = 'Certificado de <span style="color:var(--erro)">Pré-qualificação</span> – <span style="color:var(--azul)">Bem Receber (demo)</span>';
+      } else {
+        cert.querySelector('header h3').innerHTML = 'Certificado de Elegibilidade – <span style="color:var(--azul)">Bem Receber (demo)</span>';
+      }
+      cert.scrollIntoView({behavior:'smooth'});
+    }
+    function openRequisitosPage(){
+      const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Requisitos – Selo Bem Receber</title>
+<style>
+  :root{--azul:#1976D2;--azul-escuro:#0D47A1;--amarelo:#FFD54F;--branco:#fff;--ok:#2e7d32;--erro:#c62828;--shadow:0 10px 30px rgba(13,71,161,.15);--radius:18px}
+  body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#F7FAFF;color:#0f172a}
+  header{background:linear-gradient(90deg,var(--azul-escuro),var(--azul));color:#fff;padding:32px 20px}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  h1{margin:0 0 8px}
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:16px 0}
+  .grid{display:grid;gap:16px}
+  .grid.cols-2{grid-template-columns:1fr 1fr}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:900px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+  .criteria .item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e6eef7}
+  .section-title{color:var(--azul-escuro);margin:8px 0}
+  .tag{display:inline-block;background:#E3F2FD;color:var(--azul-escuro);padding:6px 10px;border-radius:999px;margin:6px 8px 0 0;font-weight:700}
+  .btn{display:inline-block;background:var(--amarelo);color:#1a1a1a;padding:12px 16px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);text-decoration:none}
+  .mini{font-size:12px;color:#546270}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1>Requisitos oficiais (versão acadêmica)</h1>
+    <p>Checklist detalhado para simulação do Selo Bem Receber. Marque os itens e calcule a pontuação mínima recomendada (≥ 80 pontos).</p>
+  </div>
+</header>
+<main class="container">
+  <section class="card">
+    <h2 class="section-title">Documentação e Regularidade</h2>
+    <div class="criteria">
+      <div class="item"><input type="checkbox"/> <label>CNPJ regular (ou documentação equivalente para produtor rural)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Alvará de funcionamento atualizado</label></div>
+      <div class="item"><input type="checkbox"/> <label>Alvará do Corpo de Bombeiros (quando exigível)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Alvará/Vigilância Sanitária (quando exigível)</label></div>
+      <div class="item"><input type="checkbox"/> <label>CADASTUR ativo (quando obrigatório por lei)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Programa de dedetização/controle de pragas vigente</label></div>
+      <div class="item"><input type="checkbox"/> <label>Emissão de nota fiscal de produtos/serviços</label></div>
+      <div class="item"><input type="checkbox"/> <label>Código de Defesa do Consumidor disponível ao público</label></div>
+      <div class="item"><input type="checkbox"/> <label>Aberto aos finais de semana (quando aplicável ao segmento)</label></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Gestão, Capacitações e Governança</h2>
+    <div class="criteria">
+      <div class="item"><input type="checkbox"/> <label>Participação nas trilhas do Sebrae (mínimo 75% de frequência)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Participação em treinamentos COMTUR/órgãos públicos/entidades reconhecidas</label></div>
+      <div class="item"><input type="checkbox"/> <label>Pesquisa de demanda turística realizada anualmente (quando exigível)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Associado a entidade de classe atuante em turismo (se disponível no município)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Uso de Ficha Nacional de Registro de Hóspedes – FNHR (para hospedagem)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Rodadas de negócios/ações de mercado realizadas</label></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Experiência do Turista e Sustentabilidade</h2>
+    <div class="criteria">
+      <div class="item"><input type="checkbox"/> <label>Atendimento cordial e padronizado</label></div>
+      <div class="item"><input type="checkbox"/> <label>Limpeza e organização</label></div>
+      <div class="item"><input type="checkbox"/> <label>Estrutura física adequada</label></div>
+      <div class="item"><input type="checkbox"/> <label>Diferenciais para o turismo (roteiros, experiências, receptivo)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Valorização da cultura regional (pratos típicos, decoração, artesanato)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Práticas ambientais (coleta seletiva, uso racional de recursos)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Acessibilidade (rampas, banheiros adaptados, cardápio acessível)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Sinalização interna/externa para orientar turistas</label></div>
+      <div class="item"><input type="checkbox"/> <label>Presença digital ativa (Google, Instagram, TripAdvisor, Booking etc.)</label></div>
+      <div class="item"><input type="checkbox"/> <label>Medição de satisfação do turista (NPS, avaliações, formulários)</label></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Trilhas de Conhecimento (seleção)</h2>
+    <div>
+      <span class="tag">Finanças</span>
+      <span class="tag">Marketing & Vendas</span>
+      <span class="tag">Gestão de Pessoas</span>
+      <span class="tag">Atendimento ao Turista</span>
+      <span class="tag">Formatação de Roteiros</span>
+      <span class="tag">Turismo Rural (SENAR)</span>
+      <span class="tag">Inovação & Presença Digital</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Segmentos atendidos (exemplos)</h2>
+    <div class="grid cols-3">
+      <ul>
+        <li>Hospedagem</li>
+        <li>Alimentação</li>
+        <li>Agência/Operadora</li>
+        <li>Entretenimento/Experiência</li>
+      </ul>
+      <ul>
+        <li>Turismo Rural</li>
+        <li>Turismo Náutico</li>
+        <li>Pesca & Lazer</li>
+        <li>Cicloturismo</li>
+      </ul>
+      <ul>
+        <li>Eventos & Esportivo</li>
+        <li>Estudos & Gastronômico</li>
+        <li>Compras</li>
+        <li>Transporte Turístico</li>
+      </ul>
+    </div>
+    <p class="mini">*Lista exemplificativa baseada em segmentos citados no material do programa.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Pontuação Recomendada</h2>
+    <p>Para esta simulação acadêmica, considera-se <b>80/100</b> como referência de aprovação, com documentação mínima obrigatória atendida.</p>
+    <a class="btn" href="javascript:window.close()">Voltar</a>
+  </section>
+</main>
+</body>
+</html>`;
+      const blob = new Blob([html], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
